@@ -101,7 +101,18 @@ const Login = () => {
           </button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-slate-500">
+        <div className="mt-8 text-center text-sm text-slate-400 border-t border-slate-800/60 pt-5">
+          Don't have an account?{' '}
+          <button 
+            type="button"
+            onClick={() => navigate('/register-school')} 
+            className="text-blue-400 hover:text-blue-300 font-medium underline transition-colors"
+          >
+            Register your School
+          </button>
+        </div>
+
+        <div className="mt-6 text-center text-[11px] text-slate-500">
           Demo Credentials:<br/>
           <span className="text-slate-400 font-mono mt-1 inline-block">admin@school.com / admin123</span>
         </div>

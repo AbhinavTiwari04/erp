@@ -27,13 +27,35 @@ const Header = ({ onMenuClick }: { onMenuClick: () => void }) => {
   const location = useLocation();
   const title = pageTitles[location.pathname] || 'EduERP';
 
+  const impersonatedTenantId = localStorage.getItem('impersonatedTenantId');
+  const impersonatedTenantName = localStorage.getItem('impersonatedTenantName') || 'Other School';
+
+  const handleStopMonitoring = () => {
+    localStorage.removeItem('impersonatedTenantId');
+    localStorage.removeItem('impersonatedTenantName');
+    window.location.href = '/dashboard';
+  };
+
   return (
     <header className="h-16 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/60 flex items-center justify-between px-6 sticky top-0 z-30">
       <div className="flex items-center gap-4">
         <button onClick={onMenuClick} className="lg:hidden text-slate-400 hover:text-white transition-colors">
           <Menu className="w-6 h-6" />
         </button>
-        <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+          <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+          {impersonatedTenantId && (
+            <span className="flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/10 border border-amber-500/20 text-amber-400">
+              Monitoring: {impersonatedTenantName}
+              <button 
+                onClick={handleStopMonitoring} 
+                className="ml-1 text-[10px] bg-amber-500/20 hover:bg-amber-500/30 px-1.5 py-0.25 rounded text-amber-300 font-bold uppercase transition-colors"
+              >
+                Stop
+              </button>
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex items-center gap-3">

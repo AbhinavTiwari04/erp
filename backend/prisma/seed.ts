@@ -41,7 +41,12 @@ async function main() {
     update: {},
     create: { id: 'role-master', tenantId: tenant.id, name: 'Master' },
   });
-  console.log('✅ Roles created: Master, Admin, Teacher, Parent');
+  const studentRole = await prisma.role.upsert({
+    where: { id: 'role-student' },
+    update: {},
+    create: { id: 'role-student', tenantId: tenant.id, name: 'Student' },
+  });
+  console.log('✅ Roles created: Master, Admin, Teacher, Parent, Student');
 
   // 3. Create Admin User (password: admin123)
   const hashedPassword = await bcrypt.hash('admin123', 10);
@@ -175,7 +180,7 @@ async function main() {
       create: {
         id: `user-student-${i + 1}`,
         tenantId: tenant.id,
-        roleId: parentRole.id,
+        roleId: studentRole.id,
         email: `${s.first.toLowerCase()}@student.school.com`,
         passwordHash: studentPwd,
         isActive: true,

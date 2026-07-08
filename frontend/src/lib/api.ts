@@ -7,12 +7,18 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// Inject token on every request
+// Inject token and target tenant ID on every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  
+  const impersonatedTenantId = localStorage.getItem('impersonatedTenantId');
+  if (impersonatedTenantId) {
+    config.headers['X-Tenant-ID'] = impersonatedTenantId;
+  }
+  
   return config;
 });
 

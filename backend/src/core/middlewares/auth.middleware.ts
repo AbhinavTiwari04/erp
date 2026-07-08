@@ -33,6 +33,12 @@ export const authenticate = (req: AuthRequest, res: Response, next: NextFunction
       role: decoded.role
     };
 
+    // If MASTER user wants to view a specific tenant's data, let them override via header
+    const targetTenantId = req.headers['x-tenant-id'] || req.headers['X-Tenant-ID'];
+    if (decoded.role.toUpperCase() === 'MASTER' && targetTenantId) {
+      req.user.tenantId = targetTenantId as string;
+    }
+
     next();
   } catch (err) {
     res.status(401).json({ error: 'Invalid token' });
@@ -47,6 +53,12 @@ export const authorizeRoles = (...allowedRoles: string[]) => {
     }
 
     const normalizedUserRole = req.user.role.toUpperCase();
+    
+    // MASTER users are global super admins and bypass individual route checks
+    if (normalizedUserRole === 'MASTER') {
+      return next();
+    }
+
     const normalizedAllowedRoles = allowedRoles.map(r => r.toUpperCase());
 
     if (!normalizedAllowedRoles.includes(normalizedUserRole)) {

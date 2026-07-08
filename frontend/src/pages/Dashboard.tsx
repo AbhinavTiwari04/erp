@@ -173,7 +173,7 @@ const Dashboard = () => {
                       </div>
                     </td>
                     <td className="text-slate-400 font-mono text-xs">{s.admissionNumber}</td>
-                    <td><span className="badge bg-slate-800 text-slate-300 border border-slate-700">{s.section.class.name}-{s.section.name}</span></td>
+                    <td><span className="badge bg-slate-800 text-slate-300 border border-slate-700">{s.section ? `${s.section.class?.name ?? 'N/A'}-${s.section.name}` : 'Not Assigned'}</span></td>
                     <td>
                       <span className={s.status === 'ACTIVE' ? 'badge-success' : 'badge-danger'}>
                         {s.status}

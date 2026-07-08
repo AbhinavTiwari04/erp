@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/layout/Layout';
 import Login from './pages/Login';
+import RegisterSchool from './pages/RegisterSchool';
 import Dashboard from './pages/Dashboard';
 import Students from './pages/Students';
 import StudentForm from './pages/StudentForm';
@@ -28,6 +29,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/register-school" element={<RegisterSchool />} />
           
           {/* Protected Routes Wrapper */}
           <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
